@@ -1,0 +1,4 @@
+'use client';
+import {useEffect,useState} from 'react';
+import { Pause, Play } from 'lucide-react';
+export default function MotionControl(){const [off,setOff]=useState(false);useEffect(()=>{try{const saved=localStorage.getItem('motion-off')==='true';setOff(saved);document.documentElement.classList.toggle('motion-off',saved)}catch{}},[]);function toggle(){const next=!off;setOff(next);document.documentElement.classList.toggle('motion-off',next);try{localStorage.setItem('motion-off',String(next))}catch{}window.dispatchEvent(new Event('motionchange'))}return <button className="icon-button motion-control" onClick={toggle} aria-label={off?'Enable continuous animations':'Pause continuous animations'} aria-pressed={off} title={off?'Enable animation':'Pause animation'}>{off?<Play size={16}/>:<Pause size={16}/>}</button>}
